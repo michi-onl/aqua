@@ -6,8 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue",
-    Verdana, sans-serif;
+  --font-sans:
+    "Lucida Grande", "Lucida Sans Unicode", "Helvetica Neue", Verdana,
+    sans-serif;
   --font-mono: Monaco, "Andale Mono", "Courier New", monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -47,6 +48,79 @@
 :root {
   --aqua-accent: #2f7de0;
 
+  /* Neutral surfaces, text, borders — light values */
+  --aqua-text: #33383f;
+  --aqua-text-heading: #23272e;
+  --aqua-text-secondary: #5a6069;
+  --aqua-text-muted: #5f656e;
+  --aqua-text-subtle: #767c86;
+  --aqua-link: #1c5fb8;
+  --aqua-border-strong: #8b909a;
+  --aqua-border: #aeb3bc;
+  --aqua-border-light: #d2d5da;
+  --aqua-surface: #ffffff;
+  --aqua-surface-2: #f4f5f8;
+  --aqua-surface-3: #eceef2;
+  --aqua-sidebar: #dde4ed;
+  --aqua-row-alt: #edf3fd;
+  --aqua-row-hover: #e0eafa;
+  --aqua-groove: #d7dbe2;
+  --aqua-dock-border: rgba(255, 255, 255, 0.9);
+  --aqua-surface-dock: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(235, 238, 243, 0.75) 100%
+  );
+  --aqua-drop-shadow: rgba(20, 60, 130, 0.2);
+  --aqua-inset: rgba(255, 255, 255, 0.9);
+
+  /* Whole-gradient surfaces — light values */
+  --aqua-surface-silver: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f5f6f8 30%,
+    #e6e8ec 60%,
+    #f1f3f6 76%,
+    #ffffff 100%
+  );
+  --aqua-surface-white: linear-gradient(180deg, #ffffff 0%, #f6f7fa 100%);
+  --aqua-surface-metal: linear-gradient(
+    180deg,
+    #fdfdfe 0%,
+    #e4e7ec 35%,
+    #d5d9e0 65%,
+    #eceef2 100%
+  );
+  --aqua-surface-drawer: linear-gradient(180deg, #eef0f4 0%, #dfe2e8 100%);
+  --aqua-surface-window: linear-gradient(180deg, #d9dbde 0%, #c3c6ca 100%);
+  --aqua-surface-sheet: linear-gradient(180deg, #fbfbfc 0%, #eceef2 100%);
+  --aqua-surface-nav: linear-gradient(
+    180deg,
+    #fbfcfd 0%,
+    #e8ebef 55%,
+    #dcdfe4 100%
+  );
+  --aqua-surface-stripes: repeating-linear-gradient(
+    180deg,
+    #f4f6fa 0px,
+    #f4f6fa 2px,
+    #eaeef4 2px,
+    #eaeef4 4px
+  );
+  --aqua-surface-skeleton: linear-gradient(
+    180deg,
+    #f4f6f9 0%,
+    #e7eaef 50%,
+    #e0e3e9 51%,
+    #eef0f4 100%
+  );
+  --aqua-surface-shell: linear-gradient(
+    160deg,
+    #ffffff 0%,
+    #eceef2 55%,
+    #d8dbe1 100%
+  );
+
   --radius: 0.625rem;
   --background: #eef0f3;
   --foreground: #33383f;
@@ -59,13 +133,13 @@
   --secondary: #e4e7ec;
   --secondary-foreground: #3a3f47;
   --muted: #e4e7ec;
-  --muted-foreground: #7a8089;
+  --muted-foreground: #5f656e;
   --accent: #d5e6fb;
   --accent-foreground: #1c5fb8;
   --destructive: #e03a2f;
-  --border: #aeb3bc;
-  --input: #aeb3bc;
-  --ring: #6cb0f7;
+  --border: #7a7f88;
+  --input: #7a7f88;
+  --ring: #2f7de0;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -82,37 +156,150 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  /* Neutral surfaces, text, borders — dark values */
+  --aqua-text: #d7dae0;
+  --aqua-text-heading: #eef0f3;
+  --aqua-text-secondary: #a6acb5;
+  --aqua-text-muted: #8a909a;
+  --aqua-text-subtle: #6b717a;
+  --aqua-link: #7db9f5;
+  --aqua-border-strong: #656c76;
+  --aqua-border: #3a3f47;
+  --aqua-border-light: #30353c;
+  --aqua-surface: #1c1f24;
+  --aqua-surface-2: #23262c;
+  --aqua-surface-3: #2a2e35;
+  --aqua-sidebar: #22262d;
+  --aqua-row-alt: #242932;
+  --aqua-row-hover: #2d3540;
+  --aqua-groove: #33383f;
+  --aqua-dock-border: rgba(255, 255, 255, 0.15);
+  --aqua-surface-dock: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  --aqua-drop-shadow: rgba(0, 0, 0, 0.55);
+  --aqua-inset: rgba(255, 255, 255, 0.08);
+
+  /* Whole-gradient surfaces — dark values */
+  --aqua-surface-silver: linear-gradient(
+    180deg,
+    #424852 0%,
+    #343942 30%,
+    #2a2f37 60%,
+    #323841 76%,
+    #3e444e 100%
+  );
+  --aqua-surface-white: linear-gradient(180deg, #23262c 0%, #1c1f24 100%);
+  --aqua-surface-metal: linear-gradient(
+    180deg,
+    #2e333a 0%,
+    #262b31 35%,
+    #22262c 65%,
+    #2a2f35 100%
+  );
+  --aqua-surface-drawer: linear-gradient(180deg, #282d33 0%, #22262c 100%);
+  --aqua-surface-window: linear-gradient(180deg, #2e333a 0%, #22262c 100%);
+  --aqua-surface-sheet: linear-gradient(180deg, #2a2e35 0%, #23262c 100%);
+  --aqua-surface-nav: linear-gradient(
+    180deg,
+    #2e333a 0%,
+    #262b31 55%,
+    #20242a 100%
+  );
+  --aqua-surface-stripes: repeating-linear-gradient(
+    180deg,
+    #22262c 0px,
+    #22262c 2px,
+    #1c1f24 2px,
+    #1c1f24 4px
+  );
+  --aqua-surface-skeleton: linear-gradient(
+    180deg,
+    #2a2e35 0%,
+    #23262c 50%,
+    #1f2329 51%,
+    #2a2e35 100%
+  );
+  --aqua-surface-shell: linear-gradient(
+    160deg,
+    #2a2e35 0%,
+    #23262c 55%,
+    #1a1d22 100%
+  );
+
+  --background: #1c1f24;
+  --foreground: #d7dae0;
+  --card: #23262c;
+  --card-foreground: #d7dae0;
+  --popover: #23262c;
+  --popover-foreground: #d7dae0;
+  --primary: var(--aqua-accent);
+  --primary-foreground: #ffffff;
+  --secondary: #2a2e35;
+  --secondary-foreground: #d7dae0;
+  --muted: #2a2e35;
+  --muted-foreground: #8a909a;
+  --accent: #2d3540;
+  --accent-foreground: #7db9f5;
+  --destructive: #f2604d;
+  --border: #3a3f47;
+  --input: #4a5058;
+  --ring: var(--aqua-accent);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: #23262c;
+  --sidebar-foreground: #d7dae0;
+  --sidebar-primary: var(--aqua-accent);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2d3540;
+  --sidebar-accent-foreground: #7db9f5;
+  --sidebar-border: #3a3f47;
+  --sidebar-ring: var(--aqua-accent);
+}
+
+/* Deepen the gel stops over dark neutrals so the accent keeps its gloss. */
+.dark *,
+.dark *::before,
+.dark *::after {
+  --aqua-gel-hi: color-mix(in oklab, var(--aqua-accent) 55%, white);
+  --aqua-gel-light: color-mix(in oklab, var(--aqua-accent) 70%, #0e1013);
+  --aqua-gel-mid: color-mix(in oklab, var(--aqua-accent) 82%, #0e1013);
+  --aqua-gel-deep: color-mix(in oklab, var(--aqua-accent) 60%, black);
+  --aqua-gel-top: color-mix(in oklab, var(--aqua-accent) 62%, white);
+  --aqua-gel-upper: color-mix(in oklab, var(--aqua-accent) 82%, #18202c);
+  --aqua-gel-body: color-mix(in oklab, var(--aqua-accent) 72%, #0c1016);
+  --aqua-gel-lower: color-mix(in oklab, var(--aqua-accent) 86%, #141a22);
+  --aqua-gel-glow: color-mix(in oklab, var(--aqua-accent) 56%, white);
+  --aqua-gel-border: color-mix(in oklab, var(--aqua-accent) 48%, #0c0e12);
+  --aqua-gel-border-bottom: color-mix(
+    in oklab,
+    var(--aqua-accent) 34%,
+    #181d24
+  );
+  --aqua-gel-rim: color-mix(
+    in oklab,
+    var(--aqua-accent) 28%,
+    rgba(0, 0, 0, 0.45)
+  );
+  --aqua-gel-cap: color-mix(in oklab, var(--aqua-accent) 35%, #06090f);
+  --aqua-gel-shine: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.16) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --aqua-gel-inset-bottom: color-mix(
+    in oklab,
+    var(--aqua-accent) 45%,
+    rgba(255, 255, 255, 0.28)
+  );
+  --aqua-edge: color-mix(in oklab, var(--aqua-accent) 45%, black);
+  --aqua-ring: var(--ring);
 }
 
 *,
@@ -122,16 +309,60 @@
   --aqua-gel-light: color-mix(in oklab, var(--aqua-accent) 62%, white);
   --aqua-gel-mid: color-mix(in oklab, var(--aqua-accent) 90%, white);
   --aqua-gel-deep: color-mix(in oklab, var(--aqua-accent) 85%, black);
+  --aqua-gel-top: color-mix(in oklab, var(--aqua-accent) 26%, white);
+  --aqua-gel-upper: color-mix(in oklab, var(--aqua-accent) 46%, white);
+  --aqua-gel-body: color-mix(in oklab, var(--aqua-accent) 80%, white);
+  --aqua-gel-lower: color-mix(in oklab, var(--aqua-accent) 58%, white);
+  --aqua-gel-glow: color-mix(in oklab, var(--aqua-accent) 18%, white);
+  --aqua-gel-border: color-mix(in oklab, var(--aqua-accent) 46%, #4a5568);
+  --aqua-gel-border-bottom: color-mix(
+    in oklab,
+    var(--aqua-accent) 28%,
+    #636e7a
+  );
+  --aqua-gel-rim: color-mix(in oklab, var(--aqua-accent) 58%, transparent);
+  --aqua-gel-cap: color-mix(in oklab, var(--aqua-accent) 72%, #16305a);
+  --aqua-gel-shine: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.5) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --aqua-gel-inset-bottom: rgba(255, 255, 255, 0.78);
   --aqua-edge: color-mix(in oklab, var(--aqua-accent) 72%, black);
-  --aqua-ring: color-mix(in oklab, var(--aqua-accent) 55%, white);
+  --aqua-ring: var(--ring);
 }
 
+/* The stripes are a 14px repeating-linear-gradient at 135deg, so one full period
+   costs 14px / cos(45deg) = 14 * sqrt(2) of horizontal travel. Anything else leaves
+   a visible hitch each time the animation loops. Marching the layer with transform
+   rather than background-position keeps the diagonal pattern from tearing at a tile
+   seam mid-bar. */
 @keyframes aqua-progress-stripes {
   from {
-    background-position: 0 0;
+    transform: translateX(0);
   }
   to {
-    background-position: 20px 0;
+    transform: translateX(calc(14px * 1.4142135624));
+  }
+}
+
+@keyframes aqua-pulse {
+  0%,
+  100% {
+    filter: none;
+  }
+  50% {
+    filter: brightness(1.18) saturate(0.6);
+  }
+}
+
+@keyframes aqua-skeleton-sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
   }
 }
 
@@ -139,9 +370,21 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Shiki dual-theme output carries both palettes; flip by theme class. */
+  .shiki .line,
+  .shiki span {
+    color: var(--shiki-light, inherit);
+  }
+  .dark .shiki .line,
+  .dark .shiki span {
+    color: var(--shiki-dark, inherit);
+  }
   body {
     @apply bg-background font-sans text-foreground;
     background-image: radial-gradient(circle, #ccd1d9 1.2px, transparent 1.2px);
     background-size: 26px 26px;
+  }
+  .dark body {
+    background-image: radial-gradient(circle, #2c3138 1.2px, transparent 1.2px);
   }
 }

@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import * as SliderPrimitive from "@radix-ui/react-slider"
+import * as React from "react";
+import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 function Slider({
   className,
@@ -14,10 +14,10 @@ function Slider({
   ...props
 }: React.ComponentProps<typeof SliderPrimitive.Root>) {
   const values = React.useMemo(() => {
-    if (Array.isArray(value)) return value
-    if (Array.isArray(defaultValue)) return defaultValue
-    return [min]
-  }, [value, defaultValue, min])
+    if (Array.isArray(value)) return value;
+    if (Array.isArray(defaultValue)) return defaultValue;
+    return [min];
+  }, [value, defaultValue, min]);
 
   return (
     <SliderPrimitive.Root
@@ -26,30 +26,29 @@ function Slider({
       value={value}
       min={min}
       max={max}
-      className={cn(
-        "relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50",
-        className
-      )}
+      className={cn("w-full", className)}
       {...props}
     >
-      <SliderPrimitive.Track
-        data-slot="slider-track"
-        className="relative h-2 w-full grow overflow-hidden rounded-full bg-[#d7dbe2] shadow-[inset_0_1px_3px_rgba(0,0,0,0.25)]"
+      <SliderPrimitive.Control
+        data-slot="slider-control"
+        className="relative flex w-full touch-none select-none items-center data-disabled:opacity-50"
       >
-        <SliderPrimitive.Range
-          data-slot="slider-range"
-          className="absolute h-full bg-[linear-gradient(180deg,var(--aqua-gel-hi,#a5d0fa)_0%,var(--aqua-gel-mid,#4a95ef)_50%,var(--aqua-accent,#2f7de0)_55%,var(--aqua-gel-light,#6fb4f7)_100%)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.7)]"
-        />
-      </SliderPrimitive.Track>
-      {values.map((_, i) => (
-        <SliderPrimitive.Thumb
-          key={i}
-          data-slot="slider-thumb"
-          className="block size-[18px] rounded-full border border-[#8b909a] bg-[radial-gradient(circle_at_50%_30%,#ffffff,#d5d9df_70%,#c3c8cf_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_3px_rgba(20,30,50,0.35)] outline-none transition-[filter] hover:brightness-103 focus-visible:ring-[3px] focus-visible:ring-[var(--aqua-ring,#6cb0f7)]/70 active:brightness-97"
-        />
-      ))}
+        <SliderPrimitive.Track
+          data-slot="slider-track"
+          className="relative h-[5px] w-full grow rounded-full border border-[var(--aqua-border-strong,#8b909a)] forced-colors:border bg-[var(--aqua-groove,#d7dbe2)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.3),0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
+        >
+          {values.map((_, i) => (
+            <SliderPrimitive.Thumb
+              key={i}
+              index={i}
+              data-slot="slider-thumb"
+              className="block size-[18px] overflow-hidden rounded-full border border-[var(--aqua-gel-border,#42689e)] border-b-[var(--aqua-gel-border-bottom,#587497)] bg-[linear-gradient(180deg,var(--aqua-gel-top,#cadefa)_0%,var(--aqua-gel-upper,#a2c5f4)_28%,var(--aqua-gel-body,#5d98e8)_58%,var(--aqua-gel-lower,#89b5f0)_76%,var(--aqua-gel-top,#cadefa)_90%,var(--aqua-gel-glow,#dae8fc)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.75),inset_0_-1px_2px_var(--aqua-gel-inset-bottom,rgba(255,255,255,0.78)),0_1px_2px_rgba(20,45,90,0.3)] outline-none focus-visible:outline-hidden transition-[filter] before:pointer-events-none before:absolute before:inset-x-[2px] before:top-[1px] before:h-[45%] before:rounded-full before:bg-[image:var(--aqua-gel-shine,linear-gradient(180deg,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.5)_55%,rgba(255,255,255,0)_100%))] before:content-[''] hover:brightness-103 has-[:focus-visible]:ring-2 has-[:focus-visible]:drop-shadow-[0_0_3px_var(--aqua-ring,#2f7de0)] has-[:focus-visible]:ring-[var(--aqua-ring,#2f7de0)] active:brightness-95"
+            />
+          ))}
+        </SliderPrimitive.Track>
+      </SliderPrimitive.Control>
     </SliderPrimitive.Root>
-  )
+  );
 }
 
-export { Slider }
+export { Slider };

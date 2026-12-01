@@ -1,7 +1,10 @@
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
+"use client";
 
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
+import { cva, type VariantProps } from "class-variance-authority";
+
+import { cn } from "@/lib/utils";
 
 const AVATAR_COLORS = [
   "#2f7de0",
@@ -11,22 +14,22 @@ const AVATAR_COLORS = [
   "#8a56c9",
   "#1fa8a0",
   "#7d8694",
-]
+];
 
 function seededColor(seed: string) {
-  let hash = 0
+  let hash = 0;
   for (let i = 0; i < seed.length; i++) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
-  return AVATAR_COLORS[hash % AVATAR_COLORS.length]
+  return AVATAR_COLORS[hash % AVATAR_COLORS.length];
 }
 
 function gelBackground(color: string) {
-  return `linear-gradient(180deg, color-mix(in oklab, ${color} 38%, white) 0%, color-mix(in oklab, ${color} 90%, white) 50%, color-mix(in oklab, ${color} 85%, black) 51%, color-mix(in oklab, ${color} 62%, white) 100%)`
+  return `linear-gradient(180deg, color-mix(in oklab, ${color} 38%, white) 0%, color-mix(in oklab, ${color} 90%, white) 50%, color-mix(in oklab, ${color} 85%, black) 51%, color-mix(in oklab, ${color} 62%, white) 100%)`;
 }
 
 const avatarVariants = cva(
-  "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden border border-[#7d828c] bg-[linear-gradient(180deg,var(--aqua-gel-hi,#a8d0f7)_0%,var(--aqua-gel-mid,#4a90ec)_50%,var(--aqua-gel-deep,#2a6fd0)_51%,var(--aqua-gel-light,#6aabf3)_100%)] font-bold uppercase text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_1px_2px_rgba(20,30,50,0.25)] [text-shadow:0_-1px_1px_rgba(10,30,70,0.4)] before:pointer-events-none before:absolute before:inset-x-[2px] before:top-[1px] before:z-10 before:h-[45%] before:rounded-t-[inherit] before:bg-[linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.08))]",
+  "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden border border-[var(--aqua-border-strong,#7d828c)] bg-[linear-gradient(180deg,var(--aqua-gel-hi,#a8d0f7)_0%,var(--aqua-gel-mid,#4a90ec)_40%,var(--aqua-gel-deep,#2a6fd0)_60%,var(--aqua-gel-light,#6aabf3)_100%)] font-bold uppercase text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_1px_2px_rgba(20,30,50,0.25)] [text-shadow:0_-1px_1px_rgba(10,30,70,0.4)] before:pointer-events-none before:absolute before:inset-x-[2px] before:top-[1px] before:z-10 before:h-[45%] before:rounded-t-[inherit] before:bg-[linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.08))]",
   {
     variants: {
       size: {
@@ -48,8 +51,8 @@ const avatarVariants = cva(
       size: "default",
       shape: "square",
     },
-  }
-)
+  },
+);
 
 function AvatarSilhouette() {
   return (
@@ -62,18 +65,23 @@ function AvatarSilhouette() {
       <circle cx="12" cy="8" r="4.6" />
       <path d="M12 14.2c-4.8 0-8.4 2.8-8.4 7v2.8h16.8v-2.8c0-4.2-3.6-7-8.4-7Z" />
     </svg>
-  )
+  );
 }
 
-export type AvatarProps = React.ComponentProps<"span"> &
+export type AvatarProps = AvatarPrimitive.Root.Props &
   VariantProps<typeof avatarVariants> & {
-    src?: string
-    alt?: string
-    initials?: string
-    color?: string
-    randomColor?: boolean
-  }
+    src?: string;
+    alt?: string;
+    initials?: string;
+    color?: string;
+    randomColor?: boolean;
+  };
 
+/**
+ * Takes either shape: hand it `src` or `initials` and it fills itself in, or
+ * compose `AvatarImage` and `AvatarFallback` inside it when the photo comes
+ * from somewhere that can fail and the initial has to take over.
+ */
 function Avatar({
   className,
   size,
@@ -83,34 +91,62 @@ function Avatar({
   initials,
   color,
   randomColor,
+  children,
   ...props
 }: AvatarProps) {
   const resolvedColor =
-    color ?? (randomColor ? seededColor(initials ?? alt ?? "aqua") : undefined)
+    color ?? (randomColor ? seededColor(initials ?? alt ?? "aqua") : undefined);
+  const composed = children != null;
 
   return (
-    <span
+    <AvatarPrimitive.Root
       data-slot="avatar"
-      role={src ? undefined : "img"}
-      aria-label={src ? undefined : alt ?? initials ?? "avatar"}
+      role={composed || src ? undefined : "img"}
+      aria-label={composed || src ? undefined : (alt ?? initials ?? "avatar")}
       className={cn(avatarVariants({ size, shape }), className)}
-      style={resolvedColor ? { background: gelBackground(resolvedColor) } : undefined}
+      style={
+        resolvedColor ? { background: gelBackground(resolvedColor) } : undefined
+      }
       {...props}
     >
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={alt ?? ""}
-          className="absolute inset-0 z-0 size-full object-cover"
-        />
-      ) : initials ? (
-        <span className="relative">{initials.slice(0, 2)}</span>
+      {composed ? (
+        children
       ) : (
-        <AvatarSilhouette />
+        <>
+          {src ? <AvatarImage src={src} alt={alt ?? ""} /> : null}
+          <AvatarFallback>
+            {initials ? initials.slice(0, 2) : <AvatarSilhouette />}
+          </AvatarFallback>
+        </>
       )}
-    </span>
-  )
+    </AvatarPrimitive.Root>
+  );
 }
 
-export { Avatar, avatarVariants }
+function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
+  return (
+    <AvatarPrimitive.Image
+      data-slot="avatar-image"
+      className={cn("absolute inset-0 z-0 size-full object-cover", className)}
+      {...props}
+    />
+  );
+}
+
+function AvatarFallback({
+  className,
+  ...props
+}: AvatarPrimitive.Fallback.Props) {
+  return (
+    <AvatarPrimitive.Fallback
+      data-slot="avatar-fallback"
+      className={cn(
+        "relative z-0 flex size-full items-center justify-center",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Avatar, AvatarFallback, AvatarImage, avatarVariants };

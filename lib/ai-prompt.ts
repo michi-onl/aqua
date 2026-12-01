@@ -1,17 +1,17 @@
-const SITE_URL = "https://aqua.duca.dev"
+const SITE_URL = "https://aqua.michi.onl";
 
 export function buildComponentPrompt({
   name,
   title,
   description,
 }: {
-  name: string
-  title: string
-  description: string
+  name: string;
+  title: string;
+  description: string;
 }) {
   return `Add the ${title} component from Aqua to my project.
 
-Aqua is a shadcn/ui registry of skeuomorphic Mac OS X era components (gel gradients, pinstripes, brushed metal) built on Radix primitives and Tailwind CSS, by Igor Duca. ${title}: ${description}
+Aqua is a shadcn/ui registry of skeuomorphic Mac OS X era components (gel gradients, pinstripes, brushed metal) built on Base UI primitives and Tailwind CSS, by michi.onl. ${title}: ${description}
 
 Steps:
 
@@ -32,5 +32,5 @@ npx shadcn@latest add @aqua/theme @aqua/${name}
 References:
 - Docs: ${SITE_URL}/docs/${name}
 - Component source and dependencies (registry JSON): ${SITE_URL}/r/${name}.json
-- Full library reference for LLMs: ${SITE_URL}/llms-full.txt`
+- Full library reference for LLMs: ${SITE_URL}/llms-full.txt`;
 }

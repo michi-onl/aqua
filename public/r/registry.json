@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "aqua",
-  "homepage": "https://aqua.duca.dev",
+  "homepage": "https://aqua.michi.onl",
   "items": [
     {
       "name": "theme",
@@ -10,15 +10,109 @@
       "description": "Mac OS X era palette and typography for shadcn/ui projects.",
       "css": {
         ":root": {
-          "--aqua-accent": "#2f7de0"
+          "--aqua-accent": "#2f7de0",
+          "--aqua-text": "#33383f",
+          "--aqua-text-heading": "#23272e",
+          "--aqua-text-secondary": "#5a6069",
+          "--aqua-text-muted": "#7a8089",
+          "--aqua-text-subtle": "#9aa0aa",
+          "--aqua-link": "#1c5fb8",
+          "--aqua-border-strong": "#8b909a",
+          "--aqua-border": "#aeb3bc",
+          "--aqua-border-light": "#d2d5da",
+          "--aqua-surface": "#ffffff",
+          "--aqua-surface-2": "#f4f5f8",
+          "--aqua-surface-3": "#eceef2",
+          "--aqua-sidebar": "#dde4ed",
+          "--aqua-row-alt": "#edf3fd",
+          "--aqua-row-hover": "#e0eafa",
+          "--aqua-drop-shadow": "rgba(20, 60, 130, 0.2)",
+          "--aqua-inset": "rgba(255, 255, 255, 0.9)",
+          "--aqua-groove": "#d7dbe2",
+          "--aqua-dock-border": "rgba(255, 255, 255, 0.9)",
+          "--aqua-surface-silver": "linear-gradient(180deg,#ffffff 0%,#f5f6f8 30%,#e6e8ec 60%,#f1f3f6 76%,#ffffff 100%)",
+          "--aqua-surface-white": "linear-gradient(180deg,#ffffff 0%,#f6f7fa 100%)",
+          "--aqua-surface-metal": "linear-gradient(180deg,#fdfdfe 0%,#e4e7ec 35%,#d5d9e0 65%,#eceef2 100%)",
+          "--aqua-surface-menubar": "linear-gradient(180deg,#fdfdfe 0%,#eceef2 48%,#e0e3e9 52%,#eff1f5 100%)",
+          "--aqua-surface-drawer": "linear-gradient(180deg,#eef0f4 0%,#dfe2e8 100%)",
+          "--aqua-surface-window": "linear-gradient(180deg,#d9dbde 0%,#c3c6ca 100%)",
+          "--aqua-surface-sheet": "linear-gradient(180deg,#fbfbfc 0%,#eceef2 100%)",
+          "--aqua-surface-nav": "linear-gradient(180deg,#fbfcfd 0%,#e8ebef 55%,#dcdfe4 100%)",
+          "--aqua-surface-stripes": "repeating-linear-gradient(180deg,#f4f6fa 0px,#f4f6fa 2px,#eaeef4 2px,#eaeef4 4px)",
+          "--aqua-surface-skeleton": "linear-gradient(180deg,#f4f6f9 0%,#e7eaef 50%,#e0e3e9 51%,#eef0f4 100%)",
+          "--aqua-surface-shell": "linear-gradient(160deg,#ffffff 0%,#eceef2 55%,#d8dbe1 100%)",
+          "--aqua-surface-dock": "linear-gradient(180deg,rgba(255,255,255,0.55) 0%,rgba(235,238,243,0.75) 100%)"
         },
         "*, *::before, *::after": {
           "--aqua-gel-hi": "color-mix(in oklab, var(--aqua-accent) 38%, white)",
           "--aqua-gel-light": "color-mix(in oklab, var(--aqua-accent) 62%, white)",
           "--aqua-gel-mid": "color-mix(in oklab, var(--aqua-accent) 90%, white)",
           "--aqua-gel-deep": "color-mix(in oklab, var(--aqua-accent) 85%, black)",
+          "--aqua-gel-top": "color-mix(in oklab, var(--aqua-accent) 26%, white)",
+          "--aqua-gel-upper": "color-mix(in oklab, var(--aqua-accent) 46%, white)",
+          "--aqua-gel-body": "color-mix(in oklab, var(--aqua-accent) 80%, white)",
+          "--aqua-gel-lower": "color-mix(in oklab, var(--aqua-accent) 58%, white)",
+          "--aqua-gel-glow": "color-mix(in oklab, var(--aqua-accent) 18%, white)",
+          "--aqua-gel-border": "color-mix(in oklab, var(--aqua-accent) 46%, #4a5568)",
+          "--aqua-gel-border-bottom": "color-mix(in oklab, var(--aqua-accent) 28%, #636e7a)",
+          "--aqua-gel-rim": "color-mix(in oklab, var(--aqua-accent) 58%, transparent)",
+          "--aqua-gel-cap": "color-mix(in oklab, var(--aqua-accent) 72%, #16305a)",
+          "--aqua-gel-shine": "linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.5) 55%, rgba(255, 255, 255, 0) 100%)",
+          "--aqua-gel-inset-bottom": "rgba(255, 255, 255, 0.78)",
           "--aqua-edge": "color-mix(in oklab, var(--aqua-accent) 72%, black)",
-          "--aqua-ring": "color-mix(in oklab, var(--aqua-accent) 55%, white)"
+          "--aqua-ring": "var(--ring)"
+        },
+        ".dark": {
+          "--aqua-text": "#d7dae0",
+          "--aqua-text-heading": "#eef0f3",
+          "--aqua-text-secondary": "#a6acb5",
+          "--aqua-text-muted": "#8a909a",
+          "--aqua-text-subtle": "#6b717a",
+          "--aqua-link": "#7db9f5",
+          "--aqua-border-strong": "#656c76",
+          "--aqua-border": "#3a3f47",
+          "--aqua-border-light": "#30353c",
+          "--aqua-surface": "#1c1f24",
+          "--aqua-surface-2": "#23262c",
+          "--aqua-surface-3": "#2a2e35",
+          "--aqua-sidebar": "#22262d",
+          "--aqua-row-alt": "#242932",
+          "--aqua-row-hover": "#2d3540",
+          "--aqua-drop-shadow": "rgba(0, 0, 0, 0.55)",
+          "--aqua-inset": "rgba(255, 255, 255, 0.08)",
+          "--aqua-groove": "#33383f",
+          "--aqua-dock-border": "rgba(255, 255, 255, 0.15)",
+          "--aqua-surface-silver": "linear-gradient(180deg,#424852 0%,#343942 30%,#2a2f37 60%,#323841 76%,#3e444e 100%)",
+          "--aqua-surface-white": "linear-gradient(180deg,#23262c 0%,#1c1f24 100%)",
+          "--aqua-surface-metal": "linear-gradient(180deg,#2e333a 0%,#262b31 35%,#22262c 65%,#2a2f35 100%)",
+          "--aqua-surface-menubar": "linear-gradient(180deg,#2e333a 0%,#282d33 48%,#24292f 52%,#2b3036 100%)",
+          "--aqua-surface-drawer": "linear-gradient(180deg,#282d33 0%,#22262c 100%)",
+          "--aqua-surface-window": "linear-gradient(180deg,#2e333a 0%,#22262c 100%)",
+          "--aqua-surface-sheet": "linear-gradient(180deg,#2a2e35 0%,#23262c 100%)",
+          "--aqua-surface-nav": "linear-gradient(180deg,#2e333a 0%,#262b31 55%,#20242a 100%)",
+          "--aqua-surface-stripes": "repeating-linear-gradient(180deg,#22262c 0px,#22262c 2px,#1c1f24 2px,#1c1f24 4px)",
+          "--aqua-surface-skeleton": "linear-gradient(180deg,#2a2e35 0%,#23262c 50%,#1f2329 51%,#2a2e35 100%)",
+          "--aqua-surface-shell": "linear-gradient(160deg,#2a2e35 0%,#23262c 55%,#1a1d22 100%)",
+          "--aqua-surface-dock": "linear-gradient(180deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0.05) 100%)"
+        },
+        ".dark *, .dark *::before, .dark *::after": {
+          "--aqua-gel-hi": "color-mix(in oklab, var(--aqua-accent) 55%, white)",
+          "--aqua-gel-light": "color-mix(in oklab, var(--aqua-accent) 70%, #0e1013)",
+          "--aqua-gel-mid": "color-mix(in oklab, var(--aqua-accent) 82%, #0e1013)",
+          "--aqua-gel-deep": "color-mix(in oklab, var(--aqua-accent) 60%, black)",
+          "--aqua-gel-top": "color-mix(in oklab, var(--aqua-accent) 62%, white)",
+          "--aqua-gel-upper": "color-mix(in oklab, var(--aqua-accent) 82%, #18202c)",
+          "--aqua-gel-body": "color-mix(in oklab, var(--aqua-accent) 72%, #0c1016)",
+          "--aqua-gel-lower": "color-mix(in oklab, var(--aqua-accent) 86%, #141a22)",
+          "--aqua-gel-glow": "color-mix(in oklab, var(--aqua-accent) 56%, white)",
+          "--aqua-gel-border": "color-mix(in oklab, var(--aqua-accent) 48%, #0c0e12)",
+          "--aqua-gel-border-bottom": "color-mix(in oklab, var(--aqua-accent) 34%, #181d24)",
+          "--aqua-gel-rim": "color-mix(in oklab, var(--aqua-accent) 28%, rgba(0, 0, 0, 0.45))",
+          "--aqua-gel-cap": "color-mix(in oklab, var(--aqua-accent) 35%, #06090f)",
+          "--aqua-gel-shine": "linear-gradient(180deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.16) 55%, rgba(255, 255, 255, 0) 100%)",
+          "--aqua-gel-inset-bottom": "color-mix(in oklab, var(--aqua-accent) 45%, rgba(255, 255, 255, 0.28))",
+          "--aqua-edge": "color-mix(in oklab, var(--aqua-accent) 45%, black)",
+          "--aqua-ring": "var(--ring)"
         }
       },
       "cssVars": {
@@ -41,9 +135,29 @@
           "accent": "#d5e6fb",
           "accent-foreground": "#1c5fb8",
           "destructive": "#e03a2f",
-          "border": "#aeb3bc",
-          "input": "#aeb3bc",
-          "ring": "#6cb0f7"
+          "border": "#7a7f88",
+          "input": "#7a7f88",
+          "ring": "#2f7de0"
+        },
+        "dark": {
+          "background": "#1c1f24",
+          "foreground": "#d7dae0",
+          "card": "#23262c",
+          "card-foreground": "#d7dae0",
+          "popover": "#23262c",
+          "popover-foreground": "#d7dae0",
+          "primary": "#2f7de0",
+          "primary-foreground": "#ffffff",
+          "secondary": "#2a2e35",
+          "secondary-foreground": "#d7dae0",
+          "muted": "#2a2e35",
+          "muted-foreground": "#8a909a",
+          "accent": "#2d3540",
+          "accent-foreground": "#7db9f5",
+          "destructive": "#f2604d",
+          "border": "#3a3f47",
+          "input": "#4a5058",
+          "ring": "#2f7de0"
         }
       }
     },
@@ -52,7 +166,7 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "The iChat buddy icon: photo, initials over a gel color, or the classic generic silhouette.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/aqua/ui/avatar.tsx",
@@ -78,7 +192,7 @@
       "type": "registry:ui",
       "title": "Dropdown Menu",
       "description": "Aqua context menu: white panel, gel highlight, checkable items and submenus.",
-      "dependencies": ["@radix-ui/react-dropdown-menu", "lucide-react"],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
       "devDependencies": ["tw-animate-css"],
       "files": [
         {
@@ -92,7 +206,7 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Etched form label in classic panel typography.",
-      "dependencies": ["@radix-ui/react-label"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/aqua/ui/label.tsx",
@@ -104,8 +218,8 @@
       "name": "radio-group",
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Glossy round radios that fill with gel and a white pip when selected.",
-      "dependencies": ["@radix-ui/react-radio-group"],
+      "description": "Glossy round radios that fill with gel and a crisp pip when selected.",
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/aqua/ui/radio-group.tsx",
@@ -130,7 +244,7 @@
       "type": "registry:ui",
       "title": "Toast",
       "description": "Growl-style notifications: call toast() and an Alert slides in from the corner.",
-      "dependencies": ["lucide-react"],
+      "dependencies": ["@phosphor-icons/react"],
       "devDependencies": ["tw-animate-css"],
       "registryDependencies": ["@aqua/alert"],
       "files": [
@@ -145,7 +259,7 @@
       "type": "registry:ui",
       "title": "Code Block",
       "description": "Shiki-highlighted code card with an Aqua copy button.",
-      "dependencies": ["shiki", "lucide-react"],
+      "dependencies": ["shiki", "@phosphor-icons/react"],
       "files": [
         {
           "path": "registry/aqua/ui/code-block.tsx",
@@ -186,7 +300,7 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "Tinted capsule label in blue, glossy gray and red.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/aqua/ui/badge.tsx",
@@ -198,8 +312,14 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Glossy Aqua pill button with gel highlight, in blue, capsule and red.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "description": "Glossy Aqua pill button with gel highlight: blue for the default action, silver capsule for the rest.",
+      "css": {
+        "@keyframes aqua-pulse": {
+          "0%, 100%": { "filter": "none" },
+          "50%": { "filter": "brightness(1.18) saturate(0.6)" }
+        }
+      },
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/aqua/ui/button.tsx",
@@ -212,7 +332,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Aqua tab bar with glossy active state over a pinstripe content pane.",
-      "dependencies": ["@radix-ui/react-tabs"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/aqua/ui/tabs.tsx",
@@ -237,7 +357,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "Glossy square that fills with blue gel when checked.",
-      "dependencies": ["@radix-ui/react-checkbox", "lucide-react"],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react"],
       "files": [
         {
           "path": "registry/aqua/ui/checkbox.tsx",
@@ -249,8 +369,8 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Gel toggle with a polished metal thumb.",
-      "dependencies": ["@radix-ui/react-switch"],
+      "description": "Gel toggle with a polished metal thumb. Not an Aqua control; use Checkbox for fidelity.",
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/aqua/ui/switch.tsx",
@@ -263,7 +383,7 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "The Aqua popup button: glossy capsule with a gel arrow box, menu with gel highlight.",
-      "dependencies": ["@radix-ui/react-select", "lucide-react"],
+      "dependencies": ["@base-ui/react", "@phosphor-icons/react", "class-variance-authority"],
       "devDependencies": ["tw-animate-css"],
       "files": [
         {
@@ -276,8 +396,8 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "iTunes volume slider: groove track, blue gel range, polished knob.",
-      "dependencies": ["@radix-ui/react-slider"],
+      "description": "The Aqua slider: a thin recessed groove and a blue gel knob, no filled range.",
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/aqua/ui/slider.tsx",
@@ -290,7 +410,7 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "The Aqua alert panel: soft gradient sheet with a deep drop shadow.",
-      "dependencies": ["@radix-ui/react-dialog"],
+      "dependencies": ["@base-ui/react"],
       "devDependencies": ["tw-animate-css"],
       "files": [
         {
@@ -304,14 +424,14 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "The iconic striped blue barber-pole progress bar.",
-      "dependencies": ["@radix-ui/react-progress"],
+      "dependencies": ["@base-ui/react"],
       "css": {
         "@keyframes aqua-progress-stripes": {
           "from": {
-            "background-position": "0 0"
+            "transform": "translateX(0)"
           },
           "to": {
-            "background-position": "20px 0"
+            "transform": "translateX(calc(14px * 1.4142135624))"
           }
         }
       },
@@ -375,11 +495,246 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "Dock-style label tooltip: dark translucent capsule with white text.",
-      "dependencies": ["@radix-ui/react-tooltip"],
+      "dependencies": ["@base-ui/react"],
       "devDependencies": ["tw-animate-css"],
       "files": [
         {
           "path": "registry/aqua/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "The engraved divider: a gray hairline over a white one, cut into the panel.",
+      "dependencies": ["@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/aqua/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Pearl placeholder with a sheen sweeping across it while content loads.",
+      "css": {
+        "@keyframes aqua-skeleton-sheen": {
+          "from": {
+            "transform": "translateX(-100%)"
+          },
+          "to": {
+            "transform": "translateX(100%)"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/aqua/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "The twelve-spoke Loader at icon size, silenced to sit inline beside text.",
+      "registryDependencies": ["@aqua/loader"],
+      "files": [
+        {
+          "path": "registry/aqua/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "The era panel: white sheet, hairline border, brushed metal footer drawer.",
+      "files": [
+        {
+          "path": "registry/aqua/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Disclosure section that rotates its triangle and slides the panel open.",
+      "dependencies": ["@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/aqua/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "A gel button that stays depressed: pressed sinks under an inner shadow.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "files": [
+        {
+          "path": "registry/aqua/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "The list view: brushed metal column heads and alternating blue rows.",
+      "files": [
+        {
+          "path": "registry/aqua/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "A list row with media, title, description and actions, in three weights.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@aqua/separator"],
+      "files": [
+        {
+          "path": "registry/aqua/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "The segmented control: pill ends kept, every inner seam squared off.",
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@aqua/separator"],
+      "files": [
+        {
+          "path": "registry/aqua/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Dashed pinstripe placeholder for a list, folder or search with nothing in it.",
+      "dependencies": ["class-variance-authority"],
+      "files": [
+        {
+          "path": "registry/aqua/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "The Aqua sheet: a document-modal panel that slides down out of the window titlebar.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/aqua/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "The system menu bar: silver strip, gel-highlighted titles, menus hanging flush below.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@aqua/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/aqua/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "source-list",
+      "type": "registry:ui",
+      "title": "Source List",
+      "description": "The Finder and iTunes sidebar: uppercase group labels and a gel selection bar.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/aqua/ui/source-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Grooved scroll track with the blue gel thumb.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/aqua/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Control-click menu that opens at the pointer, sharing the Dropdown Menu items.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@aqua/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "registry/aqua/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Floating panel in the Tiger HUD style: smoked glass, white text, slim title strip.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "files": [
+        {
+          "path": "registry/aqua/ui/popover.tsx",
           "type": "registry:ui"
         }
       ]

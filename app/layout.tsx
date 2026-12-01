@@ -4,7 +4,7 @@ import "./globals.css";
 import { AquaCursor } from "@/registry/aqua/ui/cursor";
 import { Toaster } from "@/registry/aqua/ui/toast";
 
-const SITE_URL = "https://aqua.duca.dev";
+const SITE_URL = "https://aqua.michi.onl";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     "react components",
     "design system",
     "tailwind",
-    "radix",
+    "base ui",
     "retro ui",
     "apple aqua interface",
   ],
-  authors: [{ name: "Igor Duca", url: "https://duca.dev" }],
-  creator: "Igor Duca",
+  authors: [{ name: "michi.onl", url: "https://michi.onl" }],
+  creator: "michi.onl",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -36,15 +36,14 @@ export const metadata: Metadata = {
     siteName: "Aqua",
     title: "Aqua — the classic Apple UI, as a shadcn registry",
     description:
-      "Glossy Mac OS X era components for shadcn/ui. Radix underneath, Aqua on top.",
+      "Glossy Mac OS X era components for shadcn/ui. Base UI underneath, Aqua on top.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@ducaswtf",
     title: "Aqua — the classic Apple UI, as a shadcn registry",
     description:
-      "Glossy Mac OS X era components for shadcn/ui. Radix underneath, Aqua on top.",
+      "Glossy Mac OS X era components for shadcn/ui. Base UI underneath, Aqua on top.",
   },
   robots: {
     index: true,
@@ -66,19 +65,27 @@ const JSON_LD = JSON.stringify({
       name: "Aqua",
       url: SITE_URL,
       description:
-        "Glossy Mac OS X era components for shadcn/ui. Radix underneath, Aqua on top.",
-      author: { "@type": "Person", name: "Igor Duca", url: "https://duca.dev" },
+        "Glossy Mac OS X era components for shadcn/ui. Base UI underneath, Aqua on top.",
+      author: {
+        "@type": "Person",
+        name: "michi.onl",
+        url: "https://michi.onl",
+      },
     },
     {
       "@type": "SoftwareSourceCode",
       name: "Aqua UI",
       url: SITE_URL,
-      codeRepository: "https://github.com/igorfelipeduca/aqua",
+      codeRepository: "https://github.com/michi-onl/aqua",
       programmingLanguage: ["TypeScript", "React"],
       runtimePlatform: "React 19",
       description:
         "A shadcn/ui registry of skeuomorphic Mac OS X era components: buttons, tabs, dialogs, the Dock, the iPod and more.",
-      author: { "@type": "Person", name: "Igor Duca", url: "https://duca.dev" },
+      author: {
+        "@type": "Person",
+        name: "michi.onl",
+        url: "https://michi.onl",
+      },
     },
   ],
 });
@@ -94,6 +101,11 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var a=localStorage.getItem("aqua-accent");if(a)document.documentElement.style.setProperty("--aqua-accent",a)}catch(e){}`,
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{function aquaSetDark(d){document.documentElement.classList.toggle("dark",d)};var t=localStorage.getItem("aqua-theme");if(t==="dark")aquaSetDark(true);else if(t==="light")aquaSetDark(false);else{var m=window.matchMedia("(prefers-color-scheme: dark)");aquaSetDark(m.matches);m.addEventListener("change",function(e){if(!localStorage.getItem("aqua-theme"))aquaSetDark(e.matches)})}}catch(e){}`,
           }}
         />
         <script
